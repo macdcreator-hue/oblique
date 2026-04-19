@@ -1,0 +1,157 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/menus', label: 'Menus' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/gift-vouchers', label: 'Gift Vouchers' },
+  { href: '/contact', label: 'Find Us' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" data-scrolled="false">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-24 lg:h-32">
+
+      <!-- Logo -->
+      <a href="/" class="flex-shrink-0 group" aria-label="Oblique — Home">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/1888a739-fd12-4f3e-a89a-58538c7a46e4/OBLIQUE_LOGO_ORIZONTAL_16_05_2022_00-2.png?format=500w"
+          alt="Oblique Cafe Bar Kitchen"
+          class="h-16 lg:h-20 w-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
+          style="filter: brightness(0) invert(1);"
+        />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class={`nav-link ${isActive(link.href) ? 'active' : ''}`}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA + Hamburger -->
+      <div class="flex items-center gap-4">
+        <a
+          href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden lg:flex btn-primary text-xs py-3 px-5"
+        >
+          Book a Table
+        </a>
+
+        <button
+          id="menu-toggle"
+          class="lg:hidden flex flex-col gap-1.5 p-2 -mr-2"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger-line block w-6 h-px bg-current transition-all duration-300"></span>
+          <span class="hamburger-line block w-6 h-px bg-current transition-all duration-300"></span>
+          <span class="hamburger-line block w-4 h-px bg-current transition-all duration-300 self-end"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="lg:hidden hidden flex-col"
+    style="background: var(--color-surface);"
+  >
+    <nav class="flex flex-col px-6 py-6 gap-5 border-t" style="border-color: rgba(196,154,74,0.15);">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class={`text-sm font-medium tracking-widest uppercase ${isActive(link.href) ? 'text-gold' : 'text-cream opacity-80'}`}
+          style="font-size: 0.7rem; letter-spacing: 0.2em;"
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-2 border-t" style="border-color: rgba(196,154,74,0.15);">
+        <a
+          href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary w-full justify-center mt-2"
+        >
+          Book a Table
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const lines = document.querySelectorAll('.hamburger-line');
+
+  // Scroll behaviour
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    nav?.setAttribute('data-scrolled', String(scrolled));
+    if (scrolled) {
+      nav?.style.setProperty('background', 'rgba(10,10,10,0.97)');
+      nav?.style.setProperty('backdrop-filter', 'blur(12px)');
+      nav?.style.setProperty('border-bottom', '1px solid rgba(196,154,74,0.12)');
+    } else {
+      nav?.style.setProperty('background', 'transparent');
+      nav?.style.setProperty('backdrop-filter', 'none');
+      nav?.style.setProperty('border-bottom', 'none');
+    }
+  }, { passive: true });
+
+  // Mobile toggle
+  let isOpen = false;
+  toggle?.addEventListener('click', () => {
+    isOpen = !isOpen;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
+      mobileMenu?.classList.remove('hidden');
+      mobileMenu?.classList.add('flex');
+      // Animate to X
+      if (lines[0]) { (lines[0] as HTMLElement).style.transform = 'translateY(8px) rotate(45deg)'; }
+      if (lines[1]) { (lines[1] as HTMLElement).style.opacity = '0'; }
+      if (lines[2]) { (lines[2] as HTMLElement).style.transform = 'translateY(-4px) rotate(-45deg)'; (lines[2] as HTMLElement).style.width = '24px'; }
+    } else {
+      mobileMenu?.classList.add('hidden');
+      mobileMenu?.classList.remove('flex');
+      // Reset
+      if (lines[0]) { (lines[0] as HTMLElement).style.transform = ''; }
+      if (lines[1]) { (lines[1] as HTMLElement).style.opacity = ''; }
+      if (lines[2]) { (lines[2] as HTMLElement).style.transform = ''; (lines[2] as HTMLElement).style.width = ''; }
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      isOpen = false;
+      mobileMenu.classList.add('hidden');
+      mobileMenu.classList.remove('flex');
+      if (lines[0]) { (lines[0] as HTMLElement).style.transform = ''; }
+      if (lines[1]) { (lines[1] as HTMLElement).style.opacity = ''; }
+      if (lines[2]) { (lines[2] as HTMLElement).style.transform = ''; }
+    });
+  });
+</script>

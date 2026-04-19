@@ -1,0 +1,335 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const galleryImages = [
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/ab7016ab-94fa-4d80-ab91-0d371445e6e1/FIX_0100.jpg', alt: 'Oblique kitchen' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/57c2d283-ad5d-4d3e-947b-7748f826d714/pork+ribs.jpg', alt: 'Pork ribs' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/3d3649e5-d6f0-47a7-8c22-67cbc5bbc9e3/Oblique-7.jpg', alt: 'Oblique dining' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/a9ac529b-3d7c-48d4-a93f-3c5ce3758dc6/WhatsApp+Image+2024-03-22+at+17.55.33_af53e441.jpg', alt: 'Bar cocktails' },
+];
+---
+
+<Layout>
+  <!-- HERO -->
+  <section class="relative h-screen min-h-[600px] flex items-end overflow-hidden">
+    <!-- Hero media: video (if supplied) with image fallback + Ken Burns -->
+    <div class="absolute inset-0" id="hero-media">
+      <!--
+        TO ADD THE HERO VIDEO:
+        1. Download Video-890.mp4 from your Squarespace admin > Assets
+        2. Place it in the /public/ folder of this project
+        3. Uncomment the <video> block below and comment out the <img> fallback
+      -->
+
+      <!-- VIDEO HERO (uncomment when video file is available) -->
+      <!--
+      <video
+        id="hero-video"
+        class="w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/b48bc44f-53ee-44f9-9309-5f53a64ecf1d/Oblique-49.jpg"
+      >
+        <source src="/video/oblique-hero.mp4" type="video/mp4" />
+      </video>
+      -->
+
+      <!-- IMAGE HERO with Ken Burns motion (active until video is supplied) -->
+      <div id="hero-ken-burns" class="w-full h-full">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/b48bc44f-53ee-44f9-9309-5f53a64ecf1d/Oblique-49.jpg"
+          alt="Oblique Cafe Bar Kitchen"
+          class="w-full h-full object-cover object-center"
+          loading="eager"
+          fetchpriority="high"
+          id="hero-img"
+          style="animation: kenBurns 20s ease-in-out infinite alternate; transform-origin: center center;"
+        />
+      </div>
+
+      <!-- Gradient overlays -->
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.45) 50%, rgba(10,10,10,0.15) 100%);"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(10,10,10,0.45) 0%, transparent 65%);"></div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pb-20 lg:pb-28 w-full">
+      <div class="max-w-2xl">
+        <div class="section-label mb-6 opacity-0" style="animation: fadeUp 0.8s ease 0.3s forwards;">
+          Northampton · Est. 2022
+        </div>
+        <h1
+          class="font-serif text-cream leading-none mb-6 opacity-0"
+          style="font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 300; animation: fadeUp 0.8s ease 0.5s forwards;"
+        >
+          Food.<br />Drinks.<br /><em style="font-style: italic; color: var(--color-gold);">Family.</em>
+        </h1>
+        <p
+          class="text-sm leading-relaxed mb-10 max-w-md opacity-0"
+          style="color: var(--color-muted); animation: fadeUp 0.8s ease 0.7s forwards;"
+        >
+          A cafe, bar and kitchen rooted in family tradition — where every dish is crafted with care and every visit feels like home.
+        </p>
+        <div class="flex flex-wrap gap-4 opacity-0" style="animation: fadeUp 0.8s ease 0.9s forwards;">
+          <a href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Reserve a Table
+          </a>
+          <a href="/menus" class="btn-outline">
+            View Menus
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 right-10 hidden lg:flex flex-col items-center gap-3 opacity-0" style="animation: fadeUp 0.8s ease 1.1s forwards;">
+      <span class="text-xs tracking-widest uppercase" style="color: var(--color-muted); writing-mode: vertical-rl; font-size: 0.55rem; letter-spacing: 0.2em;">Scroll</span>
+      <div class="w-px h-12" style="background: linear-gradient(to bottom, var(--color-gold), transparent);"></div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <section style="background: var(--color-gold);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-4">
+      {[
+        ['Cafe & Brunch', 'Tue–Sun from 9am'],
+        ['Restaurant', 'Dinner Tue–Sat'],
+        ['Bar', 'Cocktails & Fine Drinks'],
+        ['254 Wellingborough Rd', 'Northampton'],
+      ].map(([title, sub]) => (
+        <div class="flex items-center gap-3">
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase" style="color: var(--color-bg); font-size: 0.65rem; letter-spacing: 0.18em;">{title}</p>
+            <p class="text-xs" style="color: rgba(10,10,10,0.6); font-size: 0.65rem;">{sub}</p>
+          </div>
+        </div>
+      ))}
+      <a
+        href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-bold tracking-widest uppercase underline underline-offset-2"
+        style="color: var(--color-bg); font-size: 0.65rem; letter-spacing: 0.18em;"
+      >
+        Book Now →
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT / STORY -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-36">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <!-- Images -->
+      <div class="relative reveal">
+        <div class="img-zoom aspect-[4/5] overflow-hidden">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/8886b27e-d84e-4225-b615-f6419db5829f/WhatsApp+Image+2022-10-26+at+12.46.19.jpg"
+            alt="Oblique interior"
+            class="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <!-- Floating accent card -->
+        <div
+          class="absolute -bottom-8 -right-4 lg:-right-10 p-6 w-48"
+          style="background: var(--color-surface-2); border: 1px solid rgba(196,154,74,0.2);"
+        >
+          <p class="font-serif text-3xl text-gold" style="font-weight: 300;">2022</p>
+          <p class="text-xs mt-1" style="color: var(--color-muted); letter-spacing: 0.1em;">Est. in Northampton</p>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal" style="transition-delay: 0.15s;">
+        <p class="section-label mb-6">Our Story</p>
+        <h2 class="font-serif leading-tight mb-8" style="font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; color: var(--color-cream);">
+          A Family Tradition of<br /><em style="color: var(--color-gold);">Flavour & Quality</em>
+        </h2>
+        <div class="space-y-5 text-sm leading-relaxed" style="color: var(--color-muted);">
+          <p>
+            Oblique was born from a simple belief: that great food brings people together. Rooted in family values and a deep love for hospitality, we opened our doors in Northampton with a single mission — to create a space where quality, warmth and community meet.
+          </p>
+          <p>
+            From our artisan brunch served with <strong class="text-cream font-medium">Doe & Fawn</strong> coffee to our thoughtfully crafted dinner and bar menus, every detail is considered. Every dish is made with the finest ingredients, prepared by people who truly care.
+          </p>
+          <p>
+            Whether you're in for a quiet weekday coffee, a weekend brunch with friends, or a long evening at the bar — Oblique is your place.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-12 mt-10 pt-8" style="border-top: 1px solid rgba(196,154,74,0.15);">
+          {[['3', 'Experiences'], ['6', 'Days a Week'], ['1', 'Family Vision']].map(([num, label]) => (
+            <div>
+              <p class="font-serif text-4xl text-gold" style="font-weight: 300;">{num}</p>
+              <p class="text-xs mt-1 tracking-widest uppercase" style="color: var(--color-muted); font-size: 0.6rem; letter-spacing: 0.18em;">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE OFFER -->
+  <section style="background: var(--color-surface);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-36">
+      <div class="text-center mb-16 reveal">
+        <p class="section-label justify-center mb-5">The Experience</p>
+        <h2 class="font-serif" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; color: var(--color-cream);">
+          Three Ways to Enjoy Oblique
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+        {[
+          {
+            img: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/96f62e2f-3bb6-4279-8229-3d15e6915797/FILM0013.jpg',
+            label: '01',
+            title: 'Cafe & Brunch',
+            desc: 'Start your day right. From full English breakfasts to indulgent brunch plates, paired with our artisan Doe & Fawn coffee.',
+            hours: 'Tue–Thu 10am–3pm · Fri–Sun 9am–3pm',
+            link: '/menus',
+          },
+          {
+            img: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/57c2d283-ad5d-4d3e-947b-7748f826d714/pork+ribs.jpg',
+            label: '02',
+            title: 'Restaurant',
+            desc: 'An evening to remember. Our dinner menu celebrates bold flavours, premium cuts and seasonal ingredients — beautifully presented.',
+            hours: 'Tue–Thu 6pm–10pm · Fri 5pm–11pm · Sat 3pm–Midnight',
+            link: '/menus',
+          },
+          {
+            img: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/a9ac529b-3d7c-48d4-a93f-3c5ce3758dc6/WhatsApp+Image+2024-03-22+at+17.55.33_af53e441.jpg',
+            label: '03',
+            title: 'Bar',
+            desc: 'Unwind with our curated cocktail list, hand-picked wines and premium spirits. The perfect way to round off any evening.',
+            hours: 'Fri–Sun · Alcohol from 9am weekends',
+            link: '/menus',
+          },
+        ].map((item, i) => (
+          <div class={`reveal group relative overflow-hidden`} style={`transition-delay: ${i * 0.12}s;`}>
+            <div class="relative aspect-[3/4] img-zoom">
+              <img
+                src={item.img}
+                alt={item.title}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.3) 55%, transparent 100%);"></div>
+            </div>
+            <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-10">
+              <p class="font-serif text-6xl mb-2" style="color: rgba(196,154,74,0.15); font-weight: 300; line-height: 1;">{item.label}</p>
+              <h3 class="font-serif text-2xl text-cream mb-3" style="font-weight: 400;">{item.title}</h3>
+              <p class="text-xs leading-relaxed mb-4" style="color: var(--color-muted);">{item.desc}</p>
+              <p class="text-xs mb-5" style="color: rgba(196,154,74,0.7); font-size: 0.6rem; letter-spacing: 0.1em;">{item.hours}</p>
+              <a href={item.link} class="btn-outline text-xs py-2.5 px-5 self-start">View Menu</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-24 lg:py-32">
+    <div class="flex items-end justify-between mb-10 reveal">
+      <div>
+        <p class="section-label mb-4">Gallery</p>
+        <h2 class="font-serif" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 300; color: var(--color-cream);">A Glimpse Inside</h2>
+      </div>
+      <a href="/gallery" class="btn-outline text-xs py-2.5 px-5 hidden sm:flex">
+        Full Gallery
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-3 reveal" style="transition-delay: 0.1s;">
+      {galleryImages.map((img) => (
+        <a href="/gallery" class="group block overflow-hidden" style="aspect-ratio: 1 / 1;">
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        </a>
+      ))}
+    </div>
+
+    <div class="flex justify-center mt-8 sm:hidden">
+      <a href="/gallery" class="btn-outline text-xs py-2.5 px-5">Full Gallery</a>
+    </div>
+  </section>
+
+  <!-- GLUTEN FREE HIGHLIGHT -->
+  <section style="background: var(--color-surface-2);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="section-label mb-5">Inclusive Dining</p>
+          <h2 class="font-serif mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 300; color: var(--color-cream);">
+            Dedicated Gluten-Free<br /><em style="color: var(--color-gold);">Menu Options</em>
+          </h2>
+          <p class="text-sm leading-relaxed mb-8" style="color: var(--color-muted);">
+            We believe everyone deserves a brilliant dining experience. Our kitchen takes gluten-free requirements seriously — with a dedicated menu so you can dine with confidence, never compromise.
+          </p>
+          <a href="/menus" class="btn-primary">Explore GF Menu</a>
+        </div>
+        <div class="reveal img-zoom" style="transition-delay: 0.15s;">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/041a1f45-016f-4bc1-a3a6-4f53bd615c17/WhatsApp+Image+2023-10-30+at+20.45.29_cfd960f1.jpg"
+            alt="Fresh food preparation"
+            class="w-full aspect-video object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <section class="relative overflow-hidden py-28 lg:py-40">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/4671a3f3-42a6-4b2e-a334-c266d5138525/Oblique-197.jpg"
+        alt="Oblique atmosphere"
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div class="absolute inset-0" style="background: rgba(10,10,10,0.82);"></div>
+    </div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 lg:px-10 text-center reveal">
+      <p class="section-label justify-center mb-6">Reservations</p>
+      <h2 class="font-serif text-cream mb-6" style="font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300; line-height: 1.1;">
+        Ready for an<br /><em style="color: var(--color-gold);">Unforgettable</em><br />Evening?
+      </h2>
+      <p class="text-sm mb-10 max-w-md mx-auto" style="color: var(--color-muted);">
+        Reserve your table online in seconds. We look forward to welcoming you.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a
+          href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Book a Table Online
+        </a>
+        <a href="/contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes kenBurns {
+    0%   { transform: scale(1)    translateX(0%)    translateY(0%); }
+    33%  { transform: scale(1.08) translateX(-1.5%) translateY(-1%); }
+    66%  { transform: scale(1.05) translateX(1.5%)  translateY(0.5%); }
+    100% { transform: scale(1.1)  translateX(0%)    translateY(-1.5%); }
+  }
+</style>

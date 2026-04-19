@@ -1,0 +1,386 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const tabs = [
+  {
+    id: 'brunch',
+    label: 'Brunch & Coffee',
+    heroImg: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/bc7f436f-3a93-4aa3-8224-c4dc4b04813d/WhatsApp+Image+2023-10-30+at+20.46.26_e502ecf7.jpg',
+    heroImg2: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/041a1f45-016f-4bc1-a3a6-4f53bd615c17/WhatsApp+Image+2023-10-30+at+20.45.29_cfd960f1.jpg',
+    tagline: 'Morning & Midday',
+    heading: 'Brunch & Coffee',
+    desc: 'Whether you\'re craving a classic full English, something indulgent or a lighter healthy option — we\'ve got it. Paired with freshly brewed artisan coffee from Doe & Fawn roasters.',
+    hours: 'Tue–Thu: 10am – 3pm · Fri–Sun: 9am – 3pm',
+    note: 'V — Vegetarian · VG — Vegan · Prices displayed in-restaurant. Please inform your server of any allergies.',
+    sections: [
+      {
+        title: 'Breakfast',
+        items: [
+          { name: 'The Full Oblique', desc: 'Two eggs your way, back bacon, pork sausage, black pudding, grilled tomato, mushroom, baked beans, toast', badge: '' },
+          { name: 'Slimmer\'s Breakfast', desc: 'One egg, turkey rasher, grilled tomato, mushroom, wholegrain toast', badge: 'Lighter' },
+          { name: 'Eggs Benedict', desc: 'Two poached eggs, smoked ham, hollandaise sauce on toasted English muffin', badge: '' },
+          { name: 'Eggs Royale', desc: 'Two poached eggs, smoked salmon, hollandaise on toasted English muffin', badge: '' },
+          { name: 'Avocado & Poached Eggs', desc: 'Smashed avocado, two poached eggs, chilli flakes, seeds on toasted sourdough', badge: 'V' },
+          { name: 'Shakshuka', desc: 'Baked eggs in spiced tomato & pepper sauce, feta, fresh herbs, sourdough toast', badge: 'V' },
+        ],
+      },
+      {
+        title: 'Brunch Plates',
+        items: [
+          { name: 'Oblique Pancake Stack', desc: 'Buttermilk pancakes, streaky bacon, maple syrup, fresh berries', badge: '' },
+          { name: 'French Toast', desc: 'Thick-cut brioche, vanilla cream, seasonal compote, powdered sugar', badge: 'V' },
+          { name: 'Breakfast Burrito', desc: 'Scrambled eggs, chorizo, peppers, cheddar, sour cream, house salsa', badge: '' },
+          { name: 'Smoked Salmon Bagel', desc: 'Toasted sesame bagel, cream cheese, smoked salmon, capers, red onion, dill', badge: '' },
+          { name: 'Granola Bowl', desc: 'House granola, Greek yoghurt, seasonal fruit, honey drizzle', badge: 'VG' },
+          { name: 'Acai Bowl', desc: 'Blended acai, banana, almond milk, granola, coconut flakes, fresh berries', badge: 'VG' },
+        ],
+      },
+      {
+        title: 'Coffee & Drinks',
+        items: [
+          { name: 'Espresso / Doppio', desc: 'Single or double shot — Doe & Fawn single-origin beans', badge: '' },
+          { name: 'Flat White', desc: 'Double ristretto, velvety steamed milk — Doe & Fawn', badge: '' },
+          { name: 'Cappuccino', desc: 'Espresso, steamed milk, deep foam', badge: '' },
+          { name: 'Oat Latte', desc: 'Espresso, oat milk — smooth and light', badge: 'VG' },
+          { name: 'Matcha Latte', desc: 'Ceremonial grade matcha, steamed milk of your choice', badge: 'V' },
+          { name: 'Fresh Juices & Smoothies', desc: 'Ask your server for today\'s selection', badge: '' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dinner',
+    label: 'Dinner',
+    heroImg: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/57c2d283-ad5d-4d3e-947b-7748f826d714/pork+ribs.jpg',
+    heroImg2: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/93fcd8e5-ce14-4e97-8e5d-cba272d61fcb/WhatsApp+Image+2024-07-09+at+13.57.28_f019c426.jpg',
+    tagline: 'Evening Dining',
+    heading: 'Dinner Menu',
+    desc: 'Our dinner menu celebrates bold flavours, quality ingredients and seasonal inspiration — crafted to impress, from first bite to last.',
+    hours: 'Tue–Thu: 6pm – 10pm · Fri: 5pm – 11pm · Sat: 3pm – Midnight',
+    note: 'V — Vegetarian · Prices displayed in-restaurant. Menu changes seasonally. Please inform your server of any allergies.',
+    sections: [
+      {
+        title: 'Starters',
+        items: [
+          { name: 'Soup of the Day', desc: 'Seasonal soup, warm sourdough, herb butter', badge: 'V' },
+          { name: 'Chicken Liver Pâté', desc: 'House-made, toasted brioche, red onion jam, cornichons', badge: '' },
+          { name: 'Crispy Calamari', desc: 'Tempura squid, lemon aioli, sea salt, fresh parsley', badge: '' },
+          { name: 'Burrata', desc: 'Heritage tomatoes, basil oil, toasted pine nuts, aged balsamic', badge: 'V' },
+          { name: 'Salt & Pepper Prawns', desc: 'Tiger prawns, chilli, garlic butter, charred lemon, toasted ciabatta', badge: '' },
+          { name: 'Beetroot & Goat\'s Cheese', desc: 'Roasted beetroot, whipped goat\'s cheese, candied walnuts, dressed rocket', badge: 'V' },
+        ],
+      },
+      {
+        title: 'Mains',
+        items: [
+          { name: 'Slow-Cooked Pork Ribs', desc: 'Half rack, house BBQ glaze, dressed slaw, skinny fries', badge: '' },
+          { name: '8oz Rump Steak', desc: 'Grilled to your liking, peppercorn sauce or béarnaise, seasonal vegetables', badge: '' },
+          { name: '28-Day Dry-Aged Ribeye', desc: '10oz, chimichurri, bone marrow butter, hand-cut chips', badge: '' },
+          { name: 'Pan-Seared Sea Bass', desc: 'Crispy skin, sautéed greens, new potatoes, lemon & caper butter', badge: '' },
+          { name: 'Pan-Seared Salmon', desc: 'Lemon butter sauce, crushed new potatoes, wilted spinach', badge: '' },
+          { name: 'Wild Mushroom Risotto', desc: 'Arborio, truffle oil, parmesan, fresh herbs, toasted hazelnuts', badge: 'V' },
+          { name: 'Chicken Supreme', desc: 'Corn-fed chicken, pancetta, roasted garlic mash, jus', badge: '' },
+          { name: 'Lamb Rump', desc: 'Herb-crusted, dauphinoise potato, rosemary jus, tenderstem broccoli', badge: '' },
+        ],
+      },
+      {
+        title: 'Sides',
+        items: [
+          { name: 'Skinny Fries', desc: 'Sea salt, rosemary', badge: '' },
+          { name: 'Hand-Cut Chips', desc: 'Maldon salt', badge: '' },
+          { name: 'Truffle & Parmesan Fries', desc: 'Truffle oil, grated parmesan, chives', badge: 'V' },
+          { name: 'Seasonal Greens', desc: 'Tenderstem, sugar snaps, garlic butter', badge: 'V' },
+          { name: 'Mac & Cheese', desc: 'House-smoked cheddar, crispy panko top', badge: 'V' },
+        ],
+      },
+      {
+        title: 'Desserts',
+        items: [
+          { name: 'Sticky Toffee Pudding', desc: 'Warm date sponge, toffee sauce, clotted cream', badge: 'V' },
+          { name: 'Dark Chocolate Fondant', desc: '72% cocoa, molten centre, salted caramel ice cream', badge: 'V' },
+          { name: 'Crème Brûlée', desc: 'Classic vanilla, caramelised sugar, shortbread biscuit', badge: 'V' },
+          { name: 'Cheesecake of the Day', desc: 'Ask your server for today\'s flavour', badge: 'V' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'bar',
+    label: 'Bar',
+    heroImg: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/a9ac529b-3d7c-48d4-a93f-3c5ce3758dc6/WhatsApp+Image+2024-03-22+at+17.55.33_af53e441.jpg',
+    heroImg2: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/b3554080-94ea-448a-b706-ce120247998d/WhatsApp+Image+2024-03-22+at+17.55.34_96111e0b.jpg',
+    tagline: 'Drinks',
+    heading: 'Bar Menu',
+    desc: 'From expertly crafted cocktails to hand-selected wines and premium spirits — our bar is the perfect place to linger. Alcohol served from 9am on Friday, Saturday and Sunday.',
+    hours: 'Fri & Sat from 9am · Sun from 9am · Throughout all dinner service',
+    note: 'All spirits in 25ml measures. 50ml available on request. Prices displayed in-restaurant. Please drink responsibly.',
+    sections: [
+      {
+        title: 'Signature Cocktails',
+        items: [
+          { name: 'Oblique Old Fashioned', desc: 'Woodford Reserve bourbon, Angostura bitters, orange zest, smoked demerara', badge: '' },
+          { name: 'The Northampton Negroni', desc: 'Hendrick\'s gin, Campari, Martini Rosso, orange twist', badge: '' },
+          { name: 'Espresso Martini', desc: 'Grey Goose vodka, Kahlúa, fresh Doe & Fawn double espresso, coffee foam', badge: '' },
+          { name: 'Garden Spritz', desc: 'Aperol, elderflower cordial, prosecco, cucumber, fresh mint', badge: '' },
+          { name: 'Dark & Smoky', desc: 'Havana 7yr rum, ginger beer, fresh lime, smoked salt rim', badge: '' },
+          { name: 'Passion Fruit Martini', desc: 'Vanilla vodka, Passoa, fresh passion fruit, prosecco shot', badge: '' },
+        ],
+      },
+      {
+        title: 'Wines',
+        items: [
+          { name: 'House White — Pinot Grigio', desc: 'Italy · crisp, dry, citrus notes', badge: '175ml · Bottle' },
+          { name: 'Sauvignon Blanc', desc: 'Marlborough, New Zealand · zesty, gooseberry, herbaceous', badge: '175ml · Bottle' },
+          { name: 'Chardonnay', desc: 'Burgundy, France · full-bodied, buttery, oak-aged', badge: '175ml · Bottle' },
+          { name: 'House Red — Merlot', desc: 'France · medium-bodied, plum, soft tannins', badge: '175ml · Bottle' },
+          { name: 'Malbec', desc: 'Mendoza, Argentina · full-bodied, dark fruit, velvety', badge: '175ml · Bottle' },
+          { name: 'Rosé', desc: 'Provence, France · dry, delicate, strawberry & peach', badge: '175ml · Bottle' },
+          { name: 'Prosecco', desc: 'Italy · light, fresh, fine bubbles', badge: 'Glass · Bottle' },
+          { name: 'Champagne', desc: 'Moët & Chandon Brut · ask your server', badge: 'Glass · Bottle' },
+        ],
+      },
+      {
+        title: 'Beers & Ciders',
+        items: [
+          { name: 'Peroni Nastro Azzurro', desc: 'Italian lager, 5.1% — clean, crisp, refreshing', badge: 'Bottle' },
+          { name: 'Estrella Damm', desc: 'Barcelona lager, 5.4% — malty, smooth', badge: 'Bottle' },
+          { name: 'Craft IPA of the Month', desc: 'Rotating local craft IPA — ask your server', badge: 'Draft' },
+          { name: 'Guinness', desc: 'Irish dry stout — perfectly poured', badge: 'Draft' },
+          { name: 'Old Mout Cider', desc: 'New Zealand — Berries & Cherries or Kiwi & Lime', badge: 'Bottle' },
+        ],
+      },
+      {
+        title: 'Spirits',
+        items: [
+          { name: 'Gin', desc: 'Hendrick\'s, Tanqueray, Bombay Sapphire, Monkey 47 — served with Fever-Tree tonic', badge: '25ml · 50ml' },
+          { name: 'Whisky & Bourbon', desc: 'Woodford Reserve, Glenfiddich 12yr, Jack Daniel\'s, Jameson', badge: '25ml · 50ml' },
+          { name: 'Vodka', desc: 'Grey Goose, Belvedere, Absolut', badge: '25ml · 50ml' },
+          { name: 'Rum', desc: 'Havana Club 3yr, Havana Club 7yr, Kraken Spiced', badge: '25ml · 50ml' },
+          { name: 'Mocktails', desc: 'Non-alcoholic versions of all our signatures available on request', badge: '' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'gf',
+    label: 'Gluten Free',
+    heroImg: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/041a1f45-016f-4bc1-a3a6-4f53bd615c17/WhatsApp+Image+2023-10-30+at+20.45.29_cfd960f1.jpg',
+    heroImg2: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/49efad1f-25b6-4460-aaaa-dde6572e8e0d/WhatsApp+Image+2024-07-09+at+13.59.37_734103b8.jpg',
+    tagline: 'Inclusive Dining',
+    heading: 'Gluten-Free Options',
+    desc: 'Everyone deserves a brilliant dining experience. Our kitchen takes gluten-free requirements seriously — all items below are available GF. Always inform your server of any allergies.',
+    hours: '',
+    note: 'GF — Gluten Free · Cross-contamination risk exists in our kitchen. Please speak to your server for full allergen information.',
+    sections: [
+      {
+        title: 'Brunch (GF)',
+        items: [
+          { name: 'The Full Oblique (GF)', desc: 'All the classics — GF bread available, sausages and black pudding certified GF', badge: 'GF' },
+          { name: 'Eggs Benedict (GF)', desc: 'Poached eggs, smoked ham, hollandaise on GF muffin', badge: 'GF' },
+          { name: 'Avocado & Eggs (GF)', desc: 'Smashed avocado, poached eggs, chilli on GF sourdough', badge: 'GF · V' },
+          { name: 'Shakshuka (GF)', desc: 'Baked eggs in spiced tomato sauce — naturally gluten free', badge: 'GF · V' },
+          { name: 'Granola Bowl (GF)', desc: 'Certified GF granola, yoghurt, honey, seasonal fruit', badge: 'GF · V' },
+        ],
+      },
+      {
+        title: 'Dinner (GF)',
+        items: [
+          { name: 'Grilled Sirloin Steak (GF)', desc: 'Seasoned and grilled to order, seasonal veg, GF sauce options', badge: 'GF' },
+          { name: 'Pan-Seared Salmon (GF)', desc: 'Lemon butter, crushed new potatoes, wilted greens', badge: 'GF' },
+          { name: 'Chicken Supreme (GF)', desc: 'Corn-fed chicken, roasted garlic mash, jus', badge: 'GF' },
+          { name: 'Wild Mushroom Risotto (GF)', desc: 'Naturally GF, truffle oil, parmesan, herbs', badge: 'GF · V' },
+          { name: 'Beetroot & Goat\'s Cheese (GF)', desc: 'Roasted beetroot, whipped goat\'s cheese, candied walnuts', badge: 'GF · V' },
+        ],
+      },
+      {
+        title: 'Sides & Desserts (GF)',
+        items: [
+          { name: 'Skinny Fries (GF)', desc: 'Cooked in dedicated fryer, sea salt', badge: 'GF' },
+          { name: 'Seasonal Greens (GF)', desc: 'Tenderstem broccoli, garlic butter', badge: 'GF · V' },
+          { name: 'House Salad (GF)', desc: 'Mixed leaves, tomatoes, GF dressing', badge: 'GF · V' },
+          { name: 'Crème Brûlée (GF)', desc: 'Classic vanilla, caramelised sugar, shortbread not included', badge: 'GF · V' },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<Layout title="Menus | Oblique Cafe Bar Kitchen" description="Explore our full brunch, dinner, bar and gluten-free menus at Oblique Northampton.">
+
+  <!-- Page Hero -->
+  <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/bc7f436f-3a93-4aa3-8224-c4dc4b04813d/WhatsApp+Image+2023-10-30+at+20.46.26_e502ecf7.jpg"
+        alt="Oblique menus"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,1) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
+      <p class="section-label justify-center mb-5">What We Serve</p>
+      <h1 class="font-serif text-cream" style="font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; line-height: 1.05;">
+        Our <em style="color: var(--color-gold);">Menus</em>
+      </h1>
+      <p class="mt-5 max-w-xl mx-auto text-sm leading-relaxed" style="color: var(--color-muted);">
+        Fresh ingredients, bold flavours, and menus crafted for every occasion — from morning coffee to midnight cocktails.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16">
+
+    <!-- Tab buttons -->
+    <div class="flex flex-wrap gap-2 mb-14 justify-center" id="tab-buttons">
+      {tabs.map((tab, i) => (
+        <button
+          data-tab={tab.id}
+          class="tab-btn text-xs font-semibold tracking-widest uppercase px-6 py-3 border transition-all duration-200"
+          style={i === 0
+            ? 'background:var(--color-gold);color:var(--color-bg);border-color:var(--color-gold);font-size:0.65rem;letter-spacing:0.18em;'
+            : 'background:transparent;color:var(--color-muted);border-color:rgba(196,154,74,0.2);font-size:0.65rem;letter-spacing:0.18em;'}
+        >{tab.label}</button>
+      ))}
+    </div>
+
+    <!-- Tab panels -->
+    {tabs.map((tab, ti) => (
+      <div id={`tab-${tab.id}`} class={`tab-content ${ti > 0 ? 'hidden' : ''}`}>
+
+        <!-- Two-image header -->
+        <div class="grid grid-cols-2 gap-2 mb-12" style="height: 320px;">
+          <div class="overflow-hidden img-zoom">
+            <img src={tab.heroImg} alt={tab.heading} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="overflow-hidden img-zoom">
+            <img src={tab.heroImg2} alt={tab.heading} class="w-full h-full object-cover" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Intro -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end mb-14 pb-10" style="border-bottom: 1px solid rgba(196,154,74,0.15);">
+          <div>
+            <p class="section-label mb-3">{tab.tagline}</p>
+            <h2 class="font-serif text-cream" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;">{tab.heading}</h2>
+          </div>
+          <div>
+            <p class="text-sm leading-relaxed" style="color: var(--color-muted);">{tab.desc}</p>
+            {tab.hours && <p class="text-xs mt-3" style="color: var(--color-gold);">{tab.hours}</p>}
+          </div>
+        </div>
+
+        <!-- Accordion sections -->
+        <div class="space-y-0" id={`accordion-${tab.id}`}>
+          {tab.sections.map((section, si) => (
+            <div class="accordion-item" style="border-bottom: 1px solid rgba(196,154,74,0.12);">
+
+              <!-- Accordion trigger -->
+              <button
+                class="accordion-trigger w-full flex items-center justify-between py-5 text-left group"
+                data-accordion={`${tab.id}-${si}`}
+                aria-expanded={si === 0 ? 'true' : 'false'}
+              >
+                <span class="font-serif text-xl text-cream" style="font-weight: 400;">{section.title}</span>
+                <span class="flex items-center gap-3">
+                  <span class="text-xs tracking-widest uppercase" style="color: var(--color-muted); font-size: 0.6rem; letter-spacing: 0.15em;">{section.items.length} items</span>
+                  <svg
+                    class="accordion-chevron w-4 h-4 transition-transform duration-300"
+                    style={`color: var(--color-gold); transform: ${si === 0 ? 'rotate(180deg)' : 'rotate(0deg)'};`}
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  >
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+
+              <!-- Accordion panel -->
+              <div
+                class="accordion-panel overflow-hidden transition-all duration-500"
+                id={`panel-${tab.id}-${si}`}
+                style={si === 0 ? 'max-height: 1000px; opacity: 1;' : 'max-height: 0; opacity: 0;'}
+              >
+                <div class="grid grid-cols-1 md:grid-cols-2 pb-6 gap-x-16">
+                  {section.items.map((item) => (
+                    <div class="flex items-start justify-between gap-4 py-3" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                      <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-0.5">
+                          <p class="text-sm font-medium" style="color: var(--color-cream);">{item.name}</p>
+                          {item.badge && (
+                            <span class="flex-shrink-0 text-xs px-1.5 py-0.5" style="background:rgba(196,154,74,0.12);color:var(--color-gold);font-size:0.5rem;letter-spacing:0.1em;font-weight:700;">{item.badge}</span>
+                          )}
+                        </div>
+                        <p class="text-xs leading-relaxed" style="color: var(--color-muted);">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Allergen note -->
+        <p class="text-xs mt-8" style="color: var(--color-muted); opacity: 0.7;">{tab.note}</p>
+      </div>
+    ))}
+
+  </section>
+
+  <!-- Book CTA -->
+  <section style="background: var(--color-surface);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div>
+        <h3 class="font-serif text-2xl text-cream mb-2" style="font-weight: 300;">Ready to dine with us?</h3>
+        <p class="text-sm" style="color: var(--color-muted);">Book your table online — we'd love to see you.</p>
+      </div>
+      <a href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0" target="_blank" rel="noopener noreferrer" class="btn-primary flex-shrink-0">
+        Reserve a Table
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // ── Tab switching ──────────────────────────────────────────
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = (btn as HTMLElement).dataset.tab;
+      tabBtns.forEach((b) => {
+        (b as HTMLElement).style.cssText = 'background:transparent;color:var(--color-muted);border-color:rgba(196,154,74,0.2);font-size:0.65rem;letter-spacing:0.18em;';
+      });
+      (btn as HTMLElement).style.cssText = 'background:var(--color-gold);color:var(--color-bg);border-color:var(--color-gold);font-size:0.65rem;letter-spacing:0.18em;';
+      tabContents.forEach((c) => c.classList.add('hidden'));
+      document.getElementById(`tab-${target}`)?.classList.remove('hidden');
+    });
+  });
+
+  // ── Accordion ─────────────────────────────────────────────
+  document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const key = (trigger as HTMLElement).dataset.accordion!;
+      const panel = document.getElementById(`panel-${key}`);
+      const chevron = trigger.querySelector('.accordion-chevron') as HTMLElement;
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      if (isOpen) {
+        // Close
+        panel!.style.maxHeight = '0';
+        panel!.style.opacity = '0';
+        trigger.setAttribute('aria-expanded', 'false');
+        chevron.style.transform = 'rotate(0deg)';
+      } else {
+        // Open
+        panel!.style.maxHeight = panel!.scrollHeight + 200 + 'px';
+        panel!.style.opacity = '1';
+        trigger.setAttribute('aria-expanded', 'true');
+        chevron.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+</script>

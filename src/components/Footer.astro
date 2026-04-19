@@ -1,0 +1,126 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer style="background: var(--color-surface); border-top: 1px solid rgba(196,154,74,0.12);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/1888a739-fd12-4f3e-a89a-58538c7a46e4/OBLIQUE_LOGO_ORIZONTAL_16_05_2022_00-2.png?format=500w"
+          alt="Oblique Cafe Bar Kitchen"
+          class="h-12 w-auto mb-6"
+          style="filter: brightness(0) invert(1);"
+        />
+        <p class="text-sm leading-relaxed max-w-xs" style="color: var(--color-muted);">
+          A family tradition of flavour and quality. Cafe, bar & kitchen serving Northampton with passion and care.
+        </p>
+        <div class="flex items-center gap-4 mt-6">
+          <a
+            href="https://www.instagram.com/oblique_kitchen_bar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200"
+            style="border: 1px solid rgba(196,154,74,0.3);"
+            aria-label="Instagram"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--color-gold);">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a
+            href="https://www.facebook.com/obliquenorthampton/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200"
+            style="border: 1px solid rgba(196,154,74,0.3);"
+            aria-label="Facebook"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--color-gold);">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="section-label mb-5" style="font-size: 0.6rem;">Navigate</h4>
+        <ul class="space-y-3">
+          {[
+            ['/', 'Home'],
+            ['/menus', 'Our Menus'],
+            ['/gallery', 'Gallery'],
+            ['/gift-vouchers', 'Gift Vouchers'],
+            ['/contact', 'Find Us'],
+          ].map(([href, label]) => (
+            <li>
+              <a href={href} class="text-sm transition-colors duration-200" style="color: var(--color-muted);"
+                onmouseover="this.style.color='var(--color-gold)'"
+                onmouseout="this.style.color='var(--color-muted)'"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="section-label mb-5" style="font-size: 0.6rem;">Visit Us</h4>
+        <address class="not-italic space-y-3 text-sm" style="color: var(--color-muted);">
+          <p>254 Wellingborough Rd<br />Northampton NN1 4EJ</p>
+          <p>
+            <a href="tel:01604513277" class="transition-colors duration-200"
+              onmouseover="this.style.color='var(--color-gold)'"
+              onmouseout="this.style.color='var(--color-muted)'"
+            >01604 513277</a>
+          </p>
+          <p>
+            <a href="mailto:contact@oblique-northampton.co.uk" class="transition-colors duration-200"
+              onmouseover="this.style.color='var(--color-gold)'"
+              onmouseout="this.style.color='var(--color-muted)'"
+            >contact@oblique-northampton.co.uk</a>
+          </p>
+        </address>
+
+        <div class="mt-6">
+          <h5 class="text-xs font-semibold tracking-widest uppercase mb-3" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.2em;">Opening Hours</h5>
+          <div class="space-y-1 text-xs" style="color: var(--color-muted);">
+            <p><span class="text-cream opacity-60">Café/Brunch</span></p>
+            <p>Tue–Thu: 10am – 3pm</p>
+            <p>Fri–Sun: 9am – 3pm</p>
+            <p class="pt-2"><span class="text-cream opacity-60">Restaurant/Bar</span></p>
+            <p>Tue–Thu: 6pm – 10pm</p>
+            <p>Fri: 5pm – 11pm</p>
+            <p>Sat: 3pm – Midnight</p>
+            <p>Sun: 9am – 4pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div
+      class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-14 pt-6"
+      style="border-top: 1px solid rgba(196,154,74,0.1);"
+    >
+      <p class="text-xs" style="color: var(--color-muted);">
+        © {year} Oblique Cafe Bar Kitchen. All rights reserved.
+      </p>
+      <a
+        href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline text-xs py-2.5 px-5"
+      >
+        Reserve a Table
+      </a>
+    </div>
+  </div>
+</footer>

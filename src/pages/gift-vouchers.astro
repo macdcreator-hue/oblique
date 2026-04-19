@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Gift Vouchers | Oblique Cafe Bar Kitchen" description="Give the gift of great food and drinks. Oblique gift vouchers — the perfect present for any occasion.">
+
+  <!-- Hero -->
+  <section class="relative pt-36 pb-20 lg:pt-48 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/4671a3f3-42a6-4b2e-a334-c266d5138525/Oblique-197.jpg"
+        alt="Gift Vouchers"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(10,10,10,0.8) 0%, rgba(10,10,10,0.55) 40%, rgba(10,10,10,1) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
+      <p class="section-label justify-center mb-5">The Perfect Gift</p>
+      <h1 class="font-serif text-cream" style="font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; line-height: 1.05;">
+        Gift <em style="color: var(--color-gold);">Vouchers</em>
+      </h1>
+      <p class="mt-5 max-w-xl mx-auto text-sm leading-relaxed" style="color: var(--color-muted);">
+        Give the gift of an exceptional dining experience. Perfect for birthdays, anniversaries, or just because.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="max-w-5xl mx-auto px-6 lg:px-10 py-20 lg:py-32">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: Info -->
+      <div class="reveal">
+        <h2 class="font-serif text-cream mb-6" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 300;">
+          An Experience<br /><em style="color: var(--color-gold);">Worth Giving</em>
+        </h2>
+        <div class="space-y-5 text-sm leading-relaxed mb-10" style="color: var(--color-muted);">
+          <p>
+            Oblique gift vouchers make the perfect present for anyone who appreciates great food, craft drinks and warm hospitality. Redeemable across our full menu — brunch, dinner and bar.
+          </p>
+          <p>
+            Available in any denomination. Vouchers are sent digitally or can be collected in person at the restaurant.
+          </p>
+        </div>
+
+        <div class="space-y-5 mb-10">
+          {[
+            ['Any Amount', 'Choose your own voucher value — any denomination'],
+            ['Valid for 12 Months', 'Plenty of time to plan the perfect visit'],
+            ['Full Menu', 'Redeemable across brunch, dinner and bar'],
+            ['Digital Delivery', 'Sent instantly by email — perfect for last-minute gifts'],
+          ].map(([title, desc]) => (
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full mt-0.5" style="background: rgba(196,154,74,0.15);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--color-gold);">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold" style="color: var(--color-cream);">{title}</p>
+                <p class="text-xs mt-0.5" style="color: var(--color-muted);">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Purchase Card -->
+      <div class="reveal" style="transition-delay: 0.15s;">
+        <div class="p-8 lg:p-10" style="background: var(--color-surface); border: 1px solid rgba(196,154,74,0.15);">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="gold-line"></div>
+            <p class="text-xs font-semibold tracking-widest uppercase" style="color: var(--color-gold); font-size: 0.62rem; letter-spacing: 0.2em;">Purchase a Voucher</p>
+          </div>
+
+          <!-- Voucher visual -->
+          <div
+            class="relative mb-8 p-6 overflow-hidden"
+            style="background: linear-gradient(135deg, rgba(196,154,74,0.12) 0%, rgba(196,154,74,0.04) 100%); border: 1px solid rgba(196,154,74,0.25);"
+          >
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/1888a739-fd12-4f3e-a89a-58538c7a46e4/OBLIQUE_LOGO_ORIZONTAL_16_05_2022_00-2.png?format=500w"
+              alt="Oblique"
+              class="h-6 w-auto mb-4"
+              style="filter: brightness(0) invert(1);"
+            />
+            <p class="font-serif text-4xl text-cream" style="font-weight: 300;">Gift Voucher</p>
+            <p class="text-xs mt-2" style="color: var(--color-gold); letter-spacing: 0.1em;">Cafe · Bar · Kitchen · Northampton</p>
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-full opacity-10" style="background: var(--color-gold);"></div>
+          </div>
+
+          <p class="text-sm mb-6" style="color: var(--color-muted);">
+            To purchase a gift voucher, please contact us directly or visit us in person. We'll have it ready for you instantly.
+          </p>
+
+          <div class="space-y-3">
+            <a
+              href="mailto:contact@oblique-northampton.co.uk?subject=Gift Voucher Enquiry"
+              class="btn-primary w-full justify-center"
+            >
+              Email Us to Order
+            </a>
+            <a href="tel:01604513277" class="btn-outline w-full justify-center">
+              Call: 01604 513277
+            </a>
+          </div>
+
+          <p class="text-xs mt-5 text-center" style="color: var(--color-muted);">
+            Or visit us at 254 Wellingborough Rd, Northampton NN1 4EJ
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Occasions Strip -->
+  <section style="background: var(--color-surface);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+      <div class="text-center mb-12 reveal">
+        <h3 class="font-serif text-cream" style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 300;">Perfect For Every Occasion</h3>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 reveal" style="transition-delay: 0.1s;">
+        {[
+          ['🎂', 'Birthdays'],
+          ['💍', 'Anniversaries'],
+          ['🎄', 'Christmas'],
+          ['🎁', 'Just Because'],
+        ].map(([emoji, label]) => (
+          <div class="text-center p-6" style="border: 1px solid rgba(196,154,74,0.1);">
+            <p class="text-3xl mb-3">{emoji}</p>
+            <p class="text-xs font-semibold tracking-widest uppercase" style="color: var(--color-muted); font-size: 0.62rem; letter-spacing: 0.18em;">{label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,242 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Find Us | Oblique Cafe Bar Kitchen" description="Visit Oblique at 254 Wellingborough Rd, Northampton NN1 4EJ. Opening hours, directions and contact details.">
+
+  <!-- Hero -->
+  <section class="relative pt-36 pb-20 lg:pt-48 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/8886b27e-d84e-4225-b615-f6419db5829f/WhatsApp+Image+2022-10-26+at+12.46.19.jpg"
+        alt="Find Oblique"
+        class="w-full h-full object-cover object-center"
+        loading="eager"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(10,10,10,0.78) 0%, rgba(10,10,10,0.5) 40%, rgba(10,10,10,1) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
+      <p class="section-label justify-center mb-5">Directions & Contact</p>
+      <h1 class="font-serif text-cream" style="font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; line-height: 1.05;">
+        Find <em style="color: var(--color-gold);">Us</em>
+      </h1>
+      <p class="mt-5 max-w-lg mx-auto text-sm leading-relaxed" style="color: var(--color-muted);">
+        We're on Wellingborough Road in the heart of Northampton. Come and see us.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-32">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+
+      <!-- Info -->
+      <div class="lg:col-span-1 space-y-10 reveal">
+
+        <!-- Address -->
+        <div>
+          <p class="section-label mb-4">Address</p>
+          <address class="not-italic text-sm leading-relaxed" style="color: var(--color-muted);">
+            <p class="font-medium" style="color: var(--color-cream);">Oblique Cafe Bar Kitchen</p>
+            <p>254 Wellingborough Road</p>
+            <p>Northampton</p>
+            <p>NN1 4EJ</p>
+          </address>
+          <a
+            href="https://maps.google.com/?q=254+Wellingborough+Road+Northampton+NN1+4EJ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline text-xs py-2.5 px-5 mt-5 inline-flex"
+          >
+            Get Directions
+          </a>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p class="section-label mb-4">Contact</p>
+          <div class="space-y-2 text-sm" style="color: var(--color-muted);">
+            <p>
+              <a href="tel:01604513277" class="transition-colors duration-200 hover:text-gold" style="color: inherit;">
+                01604 513277
+              </a>
+            </p>
+            <p>
+              <a href="mailto:contact@oblique-northampton.co.uk" class="transition-colors duration-200 hover:text-gold break-all" style="color: inherit;">
+                contact@oblique-northampton.co.uk
+              </a>
+            </p>
+          </div>
+          <div class="flex gap-3 mt-5">
+            <a href="https://www.instagram.com/oblique_kitchen_bar/" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-semibold tracking-widest uppercase transition-colors duration-200" style="color: var(--color-gold); font-size: 0.62rem; letter-spacing: 0.18em;">
+              Instagram ↗
+            </a>
+            <a href="https://www.facebook.com/obliquenorthampton/" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-semibold tracking-widest uppercase transition-colors duration-200" style="color: var(--color-gold); font-size: 0.62rem; letter-spacing: 0.18em;">
+              Facebook ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <p class="section-label mb-4">Opening Hours</p>
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Cafe & Brunch</p>
+              <div class="space-y-1 text-xs" style="color: var(--color-muted);">
+                <div class="flex justify-between gap-4">
+                  <span>Tuesday – Thursday</span>
+                  <span style="color: var(--color-cream);">10am – 3pm</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span>Friday – Sunday</span>
+                  <span style="color: var(--color-cream);">9am – 3pm</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Restaurant & Bar</p>
+              <div class="space-y-1 text-xs" style="color: var(--color-muted);">
+                <div class="flex justify-between gap-4">
+                  <span>Tuesday – Thursday</span>
+                  <span style="color: var(--color-cream);">6pm – 10pm</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span>Friday</span>
+                  <span style="color: var(--color-cream);">5pm – 11pm</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span>Saturday</span>
+                  <span style="color: var(--color-cream);">3pm – Midnight</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span>Sunday</span>
+                  <span style="color: var(--color-cream);">9am – 4pm</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs" style="color: var(--color-muted); opacity: 0.7;">Alcohol served from 9am Fri–Sun</p>
+          </div>
+        </div>
+
+        <!-- Parking -->
+        <div style="background: var(--color-surface); padding: 1.25rem; border: 1px solid rgba(196,154,74,0.1);">
+          <p class="text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Parking</p>
+          <p class="text-xs" style="color: var(--color-muted);">
+            Parking is available nearby. Please contact us or visit our parking information page for details.
+          </p>
+        </div>
+      </div>
+
+      <!-- Map + Book -->
+      <div class="lg:col-span-2 space-y-8 reveal" style="transition-delay: 0.15s;">
+        <!-- Embedded Map -->
+        <div class="w-full overflow-hidden" style="border: 1px solid rgba(196,154,74,0.15); height: 400px;">
+          <iframe
+            title="Oblique location map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2439.456789!2d-0.875!3d52.239!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4877a14e9a5f3b1d%3A0x0!2s254+Wellingborough+Rd%2C+Northampton+NN1+4EJ!5e0!3m2!1sen!2suk!4v1700000000000!5m2!1sen!2suk"
+            width="100%"
+            height="100%"
+            style="border: none; filter: invert(90%) hue-rotate(180deg) saturate(0.7);"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Contact Form -->
+        <div style="background: var(--color-surface); padding: 2.5rem; border: 1px solid rgba(196,154,74,0.1);">
+          <p class="section-label mb-5">Send a Message</p>
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            action="/contact?success=true"
+            class="space-y-5"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your name"
+                  class="w-full px-4 py-3 text-sm outline-none transition-colors duration-200 focus:ring-0"
+                  style="background: var(--color-surface-2); border: 1px solid rgba(196,154,74,0.15); color: var(--color-cream);"
+                  onfocus="this.style.borderColor='var(--color-gold)'"
+                  onblur="this.style.borderColor='rgba(196,154,74,0.15)'"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="your@email.com"
+                  class="w-full px-4 py-3 text-sm outline-none"
+                  style="background: var(--color-surface-2); border: 1px solid rgba(196,154,74,0.15); color: var(--color-cream);"
+                  onfocus="this.style.borderColor='var(--color-gold)'"
+                  onblur="this.style.borderColor='rgba(196,154,74,0.15)'"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Subject</label>
+              <select
+                name="subject"
+                class="w-full px-4 py-3 text-sm outline-none"
+                style="background: var(--color-surface-2); border: 1px solid rgba(196,154,74,0.15); color: var(--color-cream);"
+                onfocus="this.style.borderColor='var(--color-gold)'"
+                onblur="this.style.borderColor='rgba(196,154,74,0.15)'"
+              >
+                <option value="general">General Enquiry</option>
+                <option value="reservation">Reservation</option>
+                <option value="private-event">Private Event</option>
+                <option value="gift-voucher">Gift Voucher</option>
+                <option value="feedback">Feedback</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold tracking-widest uppercase mb-2" style="color: var(--color-gold); font-size: 0.6rem; letter-spacing: 0.18em;">Message</label>
+              <textarea
+                name="message"
+                required
+                rows="5"
+                placeholder="How can we help?"
+                class="w-full px-4 py-3 text-sm resize-none outline-none"
+                style="background: var(--color-surface-2); border: 1px solid rgba(196,154,74,0.15); color: var(--color-cream);"
+                onfocus="this.style.borderColor='var(--color-gold)'"
+                onblur="this.style.borderColor='rgba(196,154,74,0.15)'"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book CTA -->
+  <section style="background: var(--color-surface);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+      <div>
+        <h3 class="font-serif text-cream" style="font-size: 1.5rem; font-weight: 300;">Ready to visit?</h3>
+        <p class="text-sm mt-1" style="color: var(--color-muted);">Book your table online in under a minute.</p>
+      </div>
+      <a href="https://reservations.blinqme.com/reservation/oblique-khoc5xm0" target="_blank" rel="noopener noreferrer" class="btn-primary flex-shrink-0">
+        Book a Table
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hover\:text-gold:hover { color: var(--color-gold) !important; }
+</style>

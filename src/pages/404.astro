@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found | Oblique" description="Page not found.">
+  <section class="min-h-screen flex items-center justify-center px-6">
+    <div class="text-center max-w-lg">
+      <p class="font-serif" style="font-size: 8rem; font-weight: 300; line-height: 1; color: rgba(196,154,74,0.15);">404</p>
+      <h1 class="font-serif text-cream -mt-8 mb-4" style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300;">
+        Page Not Found
+      </h1>
+      <p class="text-sm mb-8" style="color: var(--color-muted);">
+        The page you're looking for doesn't exist. Let's get you back on track.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/menus" class="btn-outline">View Menus</a>
+      </div>
+    </div>
+  </section>
+</Layout>

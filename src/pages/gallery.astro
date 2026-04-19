@@ -1,0 +1,209 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const images = [
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/b48bc44f-53ee-44f9-9309-5f53a64ecf1d/Oblique-49.jpg', alt: 'Oblique dining room', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/57c2d283-ad5d-4d3e-947b-7748f826d714/pork+ribs.jpg', alt: 'Pork ribs', cat: 'Food' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/3d3649e5-d6f0-47a7-8c22-67cbc5bbc9e3/Oblique-7.jpg', alt: 'Oblique interior', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/8886b27e-d84e-4225-b615-f6419db5829f/WhatsApp+Image+2022-10-26+at+12.46.19.jpg', alt: 'Kitchen preparation', cat: 'Kitchen' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/ab7016ab-94fa-4d80-ab91-0d371445e6e1/FIX_0100.jpg', alt: 'Oblique kitchen', cat: 'Kitchen' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/a9ac529b-3d7c-48d4-a93f-3c5ce3758dc6/WhatsApp+Image+2024-03-22+at+17.55.33_af53e441.jpg', alt: 'Bar cocktails', cat: 'Bar' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/96f62e2f-3bb6-4279-8229-3d15e6915797/FILM0013.jpg', alt: 'Oblique atmosphere', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/9b870c6d-3158-423b-b65a-84beedb212f7/FILM0027.jpg', alt: 'Evening atmosphere', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/c3b6596f-2091-4d58-a3c4-a82c0fc38b9e/FILM0003.jpg', alt: 'Film style', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/17b680fa-7c23-46b2-a615-530c6740d217/FILM0015.jpg', alt: 'Film grain', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/4db7e799-f42b-4478-8bc8-647df990204b/FILM0038.jpg', alt: 'Film moments', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/1218ad85-8b45-45d6-acfe-6b573e0b978a/FILM0054.jpg', alt: 'Film candid', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/65aad65f-ba03-4794-a698-94852db38358/FILM0040.jpg', alt: 'Film shot', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/ab412fb1-1e48-442f-810a-43b6a5dc7579/Oblique-17.jpg', alt: 'Oblique detail', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/4671a3f3-42a6-4b2e-a334-c266d5138525/Oblique-197.jpg', alt: 'Oblique space', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/93fcd8e5-ce14-4e97-8e5d-cba272d61fcb/WhatsApp+Image+2024-07-09+at+13.57.28_f019c426.jpg', alt: 'Fresh dish', cat: 'Food' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/347c45a9-0d9e-4e97-aee4-85a4ed0b8139/WhatsApp+Image+2024-07-09+at+13.58.30_c9160f15.jpg', alt: 'Plated dish', cat: 'Food' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/49efad1f-25b6-4460-aaaa-dde6572e8e0d/WhatsApp+Image+2024-07-09+at+13.59.37_734103b8.jpg', alt: 'Kitchen craft', cat: 'Food' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/8d47800e-52b4-49e5-9513-497e31474866/FILM0042.jpg', alt: 'Oblique film shot', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/a028c721-70e0-41d5-b3d2-27af5e72bdaa/Oblique-123.jpg', alt: 'Oblique moments', cat: 'Interior' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/3b375d11-9918-44f2-a3ec-091b32238abe/FILM0014.jpg', alt: 'Film candid', cat: 'Vibes' },
+  { src: 'https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/b3554080-94ea-448a-b706-ce120247998d/WhatsApp+Image+2024-03-22+at+17.55.34_96111e0b.jpg', alt: 'Bar drinks', cat: 'Bar' },
+];
+
+const categories = ['All', 'Interior', 'Food', 'Bar', 'Kitchen', 'Vibes'];
+---
+
+<Layout title="Gallery | Oblique Cafe Bar Kitchen" description="A glimpse inside Oblique — food, atmosphere, bar and more. Browse our gallery from our Northampton cafe bar kitchen.">
+
+  <!-- Page Hero -->
+  <section class="relative pt-36 pb-20 lg:pt-48 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/628ce04f6f2b600592c5ac4c/a028c721-70e0-41d5-b3d2-27af5e72bdaa/Oblique-123.jpg"
+        alt="Gallery"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(10,10,10,0.8) 0%, rgba(10,10,10,0.5) 40%, rgba(10,10,10,1) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
+      <p class="section-label justify-center mb-5">Photography</p>
+      <h1 class="font-serif text-cream" style="font-size: clamp(3rem, 7vw, 6rem); font-weight: 300; line-height: 1.05;">
+        A <em style="color: var(--color-gold);">Glimpse</em> Inside
+      </h1>
+      <p class="mt-5 max-w-lg mx-auto text-sm leading-relaxed" style="color: var(--color-muted);">
+        From the kitchen to the bar, the food to the atmosphere — this is Oblique through the lens.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filter + Gallery -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+
+    <!-- Category Filters -->
+    <div class="flex flex-wrap gap-2 mb-12 justify-center" id="filter-buttons">
+      {categories.map((cat, i) => (
+        <button
+          data-cat={cat}
+          class={`filter-btn text-xs font-semibold tracking-widest uppercase px-5 py-2.5 border transition-all duration-200`}
+          style={i === 0
+            ? 'background: var(--color-gold); color: var(--color-bg); border-color: var(--color-gold); font-size: 0.62rem; letter-spacing: 0.18em;'
+            : 'background: transparent; color: var(--color-muted); border-color: rgba(196,154,74,0.2); font-size: 0.62rem; letter-spacing: 0.18em;'}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Uniform Grid — all images fixed 1:1 square -->
+    <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-3">
+      {images.map((img, i) => (
+        <div
+          class="gallery-item reveal cursor-pointer group"
+          data-cat={img.cat}
+          style={`transition-delay: ${(i % 8) * 0.05}s;`}
+          data-src={img.src}
+          data-alt={img.alt}
+        >
+          <!-- Fixed square container — object-fit covers uniformly -->
+          <div class="relative overflow-hidden" style="aspect-ratio: 1 / 1;">
+            <img
+              src={img.src}
+              alt={img.alt}
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <!-- Hover overlay -->
+            <div
+              class="absolute inset-0 flex items-end p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              style="background: linear-gradient(to top, rgba(10,10,10,0.75) 0%, transparent 55%);"
+            >
+              <span class="text-xs font-semibold tracking-widest uppercase" style="color: var(--color-gold); font-size: 0.55rem; letter-spacing: 0.18em;">{img.cat}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center" style="background: rgba(10,10,10,0.96);">
+    <button id="lb-close" class="absolute top-6 right-6 text-2xl" style="color: var(--color-cream);" aria-label="Close">✕</button>
+    <button id="lb-prev" class="absolute left-4 text-2xl p-3" style="color: var(--color-cream);" aria-label="Previous">‹</button>
+    <button id="lb-next" class="absolute right-4 text-2xl p-3" style="color: var(--color-cream);" aria-label="Next">›</button>
+    <img id="lb-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain" />
+  </div>
+
+  <!-- Instagram CTA -->
+  <section style="background: var(--color-surface);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 text-center reveal">
+      <p class="section-label justify-center mb-4">Follow Us</p>
+      <h3 class="font-serif text-cream mb-4" style="font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 300;">
+        More on Instagram
+      </h3>
+      <p class="text-sm mb-6" style="color: var(--color-muted);">Follow <strong class="text-cream">@oblique_kitchen_bar</strong> for daily updates, specials and behind-the-scenes moments.</p>
+      <a href="https://www.instagram.com/oblique_kitchen_bar/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Follow on Instagram
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.gallery-item');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = (btn as HTMLElement).dataset.cat;
+
+      filterBtns.forEach((b) => {
+        (b as HTMLElement).style.cssText = 'background: transparent; color: var(--color-muted); border-color: rgba(196,154,74,0.2); font-size: 0.62rem; letter-spacing: 0.18em;';
+      });
+      (btn as HTMLElement).style.cssText = 'background: var(--color-gold); color: var(--color-bg); border-color: var(--color-gold); font-size: 0.62rem; letter-spacing: 0.18em;';
+
+      items.forEach((item) => {
+        const el = item as HTMLElement;
+        if (cat === 'All' || el.dataset.cat === cat) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img') as HTMLImageElement;
+  const lbClose = document.getElementById('lb-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+
+  let currentIndex = 0;
+  const visibleItems = () => Array.from(items).filter((i) => (i as HTMLElement).style.display !== 'none');
+
+  function openLightbox(index: number) {
+    currentIndex = index;
+    const item = visibleItems()[index] as HTMLElement;
+    lbImg!.src = item.dataset.src || '';
+    lbImg!.alt = item.dataset.alt || '';
+    lightbox?.classList.remove('hidden');
+    lightbox?.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => openLightbox(i));
+  });
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  lbPrev?.addEventListener('click', () => {
+    const vis = visibleItems();
+    currentIndex = (currentIndex - 1 + vis.length) % vis.length;
+    const item = vis[currentIndex] as HTMLElement;
+    lbImg!.src = item.dataset.src || '';
+    lbImg!.alt = item.dataset.alt || '';
+  });
+
+  lbNext?.addEventListener('click', () => {
+    const vis = visibleItems();
+    currentIndex = (currentIndex + 1) % vis.length;
+    const item = vis[currentIndex] as HTMLElement;
+    lbImg!.src = item.dataset.src || '';
+    lbImg!.alt = item.dataset.alt || '';
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox?.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') lbPrev?.click();
+      if (e.key === 'ArrowRight') lbNext?.click();
+    }
+  });
+</script>
